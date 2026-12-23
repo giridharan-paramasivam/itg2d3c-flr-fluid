@@ -16,16 +16,13 @@ The [`requirements.txt`](requirements.txt) file contains the Python dependencies
 python -m pip install -r requirements.txt
 ```
 
-Run the simulations with:
+Run the simulation with:
 
 ```bash
 python itg2d3c_hyper.py
-python itg2d3c_ST_hyper.py
 ```
 
 [`itg2d3c_hyper.py`](itg2d3c_hyper.py) solves the potential-vorticity-conserving 2D3C fluid ITG system with hyperviscosity (retaining the FLR terms in both the potential and pressure equations) using a CuPy implementation of the [ETDRK4 scheme](https://doi.org/10.1137/S1064827502410633).
-
-[`itg2d3c_ST_hyper.py`](itg2d3c_ST_hyper.py) solves the variant without the FLR terms in the pressure equation for comparison, using the same ETDRK4 scheme.
 
 ## Parameters
 
