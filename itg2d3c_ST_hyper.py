@@ -4,14 +4,13 @@ import os
 import numpy as np
 import cupy as cp
 import h5py as h5
-from modules.mlsarray import slicelist,init_kgrid
-from modules.mlsarray import irft2 as original_irft2, rft2 as original_rft2, irft as original_irft, rft as original_rft
-from modules.gamma_2d3c import gam_max   
-from modules.gsol import gsol
-from modules.gsol import callbacks
-from modules.h5tools import save_data
+from mlsarray.mlsarray import slicelist, init_kgrid
+from mlsarray.mlsarray import irft2 as original_irft2, rft2 as original_rft2
+from etdrk4cp.gsol import gsol, callbacks
+from etdrk4cp.h5tools import save_data
+from modules.gamma_2d3c import gam_max
+from modules.basics import format_exp, round_to_nsig
 from functools import partial
-from modules.basics import format_exp, round_to_nsig, ceil_to_nsig
 from time import time
 
 #%% Parameters
@@ -33,14 +32,14 @@ kx,ky=init_kgrid(sl,Lx,Ly)
 kpsq=kx**2+ky**2
 Nk=kx.size
 dk=float(ky[0])
-sigk=cp.sign(ky)
+sigk=cp.sign(cp.abs(ky))
 Lk=sigk+kpsq
 
 nu=1e-1
 H=0*4e-5 #1e-5,4e-5
 chi=0
 
-dtshow=1.0
+dtshowcb=1.0
 gammax=gam_max(kx,ky,kapn,kapt,kapb,Gamma,tau,kz,H,nu,chi,n_hyper)
 dtstep,dtsavecb=round_to_nsig((512/Npx)*0.002/gammax,1),round_to_nsig(0.02/gammax,1)
 t0,t1=0.0,round(500/gammax,0) #100/gammax #600/gammax
@@ -54,10 +53,8 @@ if not os.path.exists(fname):
 
 #%% Functions
 
-irft2 = partial(original_irft2,Npx=Npx,Npy=Npy,sl=sl)
+irft2 = partial(original_irft2,sl=sl)
 rft2 = partial(original_rft2,sl=sl)
-irft = partial(original_irft,Npx=Npx,sl=sl)
-rft = partial(original_rft,sl=sl)
 
 def init_fields(kx,ky,w=10.0,A=1e-6):
     Phik=A*cp.exp(-kx**2/2/w**2-ky**2/2/w**2)*cp.exp(1j*2*np.pi*cp.random.rand(kx.size).reshape(kx.shape))
@@ -170,8 +167,8 @@ else:
 
 ct=time()
 fcbs=[fshowcb,partial(fsavecb,flag='fields'), partial(fsavecb,flag='zonal'), partial(fsavecb,flag='fluxes')]
-dtcbs=[dtshow,10*dtsavecb,dtsavecb,dtsavecb]
+dtcbs=[dtshowcb,10*dtsavecb,dtsavecb,dtsavecb]
 cbs=callbacks(dtcbs,fcbs,tnexts)
-r=gsol(rhs_nl, t0, zk, t1, lm, dtstep, callbacks=cbs, sv="etdrk4cp", maxstep=1.0, tol=1e-8)
+r=gsol(rhs_nl, t0, zk, t1, lm, dtstep, callbacks=cbs, maxstep=1.0, tol=1e-8)
 r.run()
 fl.close()
