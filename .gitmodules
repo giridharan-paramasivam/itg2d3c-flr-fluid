@@ -1,0 +1,6 @@
+[submodule "mlsarray"]
+	path = mlsarray
+	url = git@github.com:giridharan-paramasivam/mlsarray.git
+[submodule "etdrk4cp"]
+	path = etdrk4cp
+	url = git@github.com:giridharan-paramasivam/etdrk4cp.git
