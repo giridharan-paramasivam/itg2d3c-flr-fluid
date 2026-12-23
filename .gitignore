@@ -1,0 +1,13 @@
+/.venv
+/data
+/data_*
+/_tmpimg_folder
+/modules/__pycache__
+/__pycache__
+/.github
+/.vscode
+*.log
+*.lyx~
+*.lyx#
+*.sh
+*_snapshot_*.py
