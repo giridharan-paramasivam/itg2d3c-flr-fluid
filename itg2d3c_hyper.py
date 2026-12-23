@@ -16,7 +16,7 @@ from time import time
 #%% Parameters
 
 Npx,Npy=1024,1024
-Lx,Ly=64*np.pi,64*np.pi
+Lx,Ly=128*np.pi,128*np.pi
 kapt=2.0
 kapn=0.2
 kapb=0.02
@@ -33,7 +33,7 @@ kpsq=kx**2+ky**2
 Nk=kx.size
 dk=float(ky[0])
 sigk=cp.sign(cp.abs(ky))
-Lk=sigk+kpsq
+Lk=tau*sigk+kpsq
 
 nu=1e-1
 H=0*4e-5 #1e-5,4e-5

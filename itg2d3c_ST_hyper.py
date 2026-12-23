@@ -33,7 +33,7 @@ kpsq=kx**2+ky**2
 Nk=kx.size
 dk=float(ky[0])
 sigk=cp.sign(cp.abs(ky))
-Lk=sigk+kpsq
+Lk=tau*sigk+kpsq
 
 nu=1e-1
 H=0*4e-5 #1e-5,4e-5
@@ -143,6 +143,7 @@ def rhs_nl(t,y):
     dPkdt[:]+=rft2(dyphi*dxP-dxphi*dyP)
     dVkdt[:]+=rft2(dyphi*dxV-dxphi*dyV)
     dPhikdt[:] += (1j*kx*rft2(dyphi*nOmg)-1j*ky*rft2(dxphi*nOmg)) / Lk
+    dPhikdt[:] += nl_dia / Lk
 
     return dzkdt
 

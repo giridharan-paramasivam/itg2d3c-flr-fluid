@@ -44,7 +44,7 @@ def init_linmats(kx, ky, pars):
     lm[..., 1, 2] = kz
     lm[..., 2, 0] = -kapb*ky/Lk
     lm[..., 2, 1] = kz/Lk
-    lm[..., 2, 2] = (kapn*ky - (kapn + kapt)*ky*kpsq - kapb*ky)/Lk - 1j*Ck
+    lm[..., 2, 2] = (kapn*ky - (kapn + kapt)*ky*kpsq)/Lk - 1j*Ck
 
     return lm
 
