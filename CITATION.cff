@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "itg2d3c-flr-fluid"
+abstract: "itg2d3c-flr-fluid, a pseudospectral solver for 2D3C fluid ITG with FLR nonlinearities. See README for setup, dependencies, and usage."
+version: v1.0.0
+date-released: "2026-12-24"
+license: GPL-3.0-only
+repository-code: "https://github.com/giridharan-paramasivam/itg2d3c-flr-fluid"
+doi: "10.5281/zenodo.25604301"
+authors:
+- family-names: "Paramasivam"
+  given-names: "Giridharan"
+  affiliation: Laboratoire de Physique des Plasmas
+  orcid: "https://orcid.org/0000-0002-7700-2675"
+- family-names: "Gürcan"
+  given-names: "Özgür"
+  affiliation: Laboratoire de Physique des Plasmas
+  orcid: "https://orcid.org/0000-0002-2278-1544"
+keywords:
+- "euroscivoc:271"
+- "Plasma physics"
+- "euroscivoc:751"
+- "Nuclear fusion"
+- "Turbulence"
+- "2D3C"
+- "ITG"
+- "Zonal flows"
